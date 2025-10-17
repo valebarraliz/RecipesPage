@@ -1,0 +1,323 @@
+** {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  display: flex;
+  margin-top: auto;
+}
+
+section nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  right: 0;
+  left: 0;
+  background: lightgoldenrodyellow;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.titulo {
+  color: #fac031;
+}
+
+.logo img {
+  width: 100px;
+  cursor: pointer;
+  margin: auto;
+}
+
+section nav .icon i {
+  font-size: 18px;
+  color: #000;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+section nav .icon input {
+  width: 400px;
+  height: 40px;
+  border-radius: 4px;
+}
+
+section nav .icon i:hover {
+  color: #fac031;
+}
+
+section .seccion_favoritos {
+  display: flex;
+}
+
+.banner {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 20px;
+  background-color: #fac031;
+  margin-top: 100px;
+}
+
+.favoritos {
+  display: flex;
+}
+
+.fav {
+  flex: 0 0 auto;
+  width: 150px;
+  margin-right: 10px;
+}
+
+.fav img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 5px auto;
+}
+
+.fav span {
+  display: block;
+  font-size: 14px;
+  color: whitesmoke;
+  text-align: center;
+}
+
+/*Plantillas*/
+
+.recetas {
+  width: 95%;
+  padding: 10px 0;
+}
+
+.recetas h1 {
+  font-size: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: auto;
+  padding: 60px;
+}
+
+.recetas h1 span {
+  color: #fac031;
+  margin-left: 15px;
+  font-family: mv boli;
+}
+
+.recetas h1 span::after {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background: #fac031;
+  display: block;
+  position: relative;
+  bottom: 15px;
+}
+
+.recetas .recetas_cuadros {
+  width: 95%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-gap: 15px;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla {
+  width: 325px;
+  height: 480px;
+  padding-top: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_image {
+  width: 300px;
+  height: 245px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: 0.3s;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_image:hover img {
+  transform: scale(1.1);
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .plantilla_fav {
+  width: 45px;
+  height: 45px;
+  float: right;
+  position: relative;
+  top: -240px;
+  right: -8px;
+  opacity: 0;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla:hover .plantilla_fav {
+  position: relative;
+  top: -240px;
+  right: 20px;
+  opacity: 1;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .plantilla_fav i {
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 50px;
+  color: #000;
+  cursor: pointer;
+  text-shadow: 0 0 6px #000;
+  transition: 0.2s;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .plantilla_fav i:hover {
+  color: #fac031;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_info h2 {
+  width: 60%;
+  text-align: center;
+  margin: 10px auto 10px auto;
+  font-size: 25px;
+  color: #fac031;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_info p {
+  text-align: center;
+  margin-top: 8px;
+  line-height: 21px;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_info h3 {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.recetas .recetas_cuadros .recetas_plantilla .recetas_info .recetas_icon {
+  color: #fac031;
+  text-align: center;
+  margin: 10px 0 10px 0;
+}
+
+::-webkit-scrollbar {
+  width: 13px;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 15px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fac031;
+  border-radius: 15px;
+}
+
+/* Responsive Styles */
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+
+  .search-input {
+    width: 30px;
+    margin: 10px 0;
+  }
+  section nav .icon input {
+    width: 250px;
+    height: 40px;
+    border-radius: 4px;
+  }
+
+  .icon {
+    flex-direction: column;
+  }
+
+  button {
+    width: 35px;
+    margin-bottom: 10px;
+  }
+  header nav {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .recetas h1 {
+    font-size: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .recetas h1 span {
+    display: block;
+  }
+
+  .recetas h1 span::after {
+    display: none;
+  }
+
+  .recetas .recetas_cuadros {
+    grid-template-columns: 1fr;
+  }
+
+  .recetas .recetas_cuadros .recetas_plantilla {
+    width: 100%;
+    height: auto;
+  }
+
+  .recetas .recetas_cuadros .recetas_plantilla .recetas_image {
+    width: 100%;
+    height: auto;
+  }
+
+  .recetas .recetas_cuadros .recetas_plantilla .plantilla_fav {
+    top: -50px;
+    right: -5px;
+  }
+
+  .banner {
+    margin-top: 180px;
+    padding: 10px;
+  }
+
+  .fav {
+    width: 120px;
+    margin-right: 5px;
+  }
+
+  .fav img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .fav span {
+    font-size: 12px;
+  }
+}

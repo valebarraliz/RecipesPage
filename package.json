@@ -1,0 +1,12 @@
+{
+  "name": "proyecto-final-multimedios",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "proyecto-final-multimedios"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

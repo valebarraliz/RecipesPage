@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styleRecipes.css" />
+    <title>Recipe Detail</title>
+  </head>
+  <body>
+    <section id="Home">
+      <nav>
+        <div class="logo">
+          <h1 class="titulo">allrecipes</h1>
+          <img src="image/logo recipes.png" alt="Logo" />
+        </div>
+      </nav>
+    </section>
+    <div id="recipe-detail">
+      <h1>{{ recipe.strMeal }}</h1>
+      <img :src="recipe.strMealThumb" :alt="recipe.strMeal" />
+      <div class="informations">
+        <p>Category: {{ recipe.strCategory }}</p>
+        <p>Area: {{ recipe.strArea }}</p>
+        <p>Tags: {{ recipe.strTags }}</p>
+      </div>
+
+      <div class="instructions">
+        <h3>Instructions</h3>
+        <p>{{ recipe.strInstructions }}</p>
+        <h3>
+          <a :href="recipe.strYoutube" target="_blank" rel="noopener noreferrer"
+            >Ver video en YouTube</a>
+        </h3>
+      </div>
+
+      <div class="Ingredients">
+        <h3>Ingredients</h3>
+        <ul>
+          <li v-for="ingredient in recipe.ingredients">{{ ingredient }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.5.16/dist/vue.js"></script>
+    <script src="JS/descripction.js"></script>
+  </body>
+</html>

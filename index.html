@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Recipes</title>
+    <!-- Tipografías + meta -->
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- stylesheet (reemplaza o crea css/style-improved.css y enlázalo) -->
+<link rel="stylesheet" href="css/styleRecipes.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="app">
+        <section id="Home">
+            <nav>
+                <div class="logo">
+                    <h1 class="titulo">allrecipes</h1>
+                    <img src="image/logo recipes.png" alt="Logo">
+                </div>
+                <div class="icon">
+                    <input type="text" placeholder="Busque..." class="search-input" v-model="searchQuery" @keypress.enter="BuscarRecetas"/>
+                    <button @click="BuscarRecetas"> <i class="fa-solid fa-magnifying-glass"></i> </button>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </nav>
+        </section>
+        <div class="banner">
+            <div class="favoritos">
+                <div v-for="favorito in favoritos" :key="favorito.id" class="fav">
+                    <img :src="favorito.image" :alt="favorito.title" @click="redirectToRecipe(favorito.id)">
+                    <span>{{ favorito.title }}</span>
+                </div>
+            </div>
+        </div>
+        <!--Recetas-->
+        <div class="recetas" id="Recetas">
+            <h1>Recetas<span>a escoger</span></h1>
+            <div class="recetas_cuadros">
+                <div v-for="receta in recetas" :key="receta.id" class="recetas_plantilla">
+                    <div class="recetas_image">
+                        <img :src="receta.image" :alt="receta.name" @click="verDetalleReceta(receta.id)">
+                    </div>
+                    <div class="plantilla_fav">
+                        <i class="fa-solid fa-heart" @click="toggleFavorito(receta)"></i>
+                    </div>
+                    <div class="recetas_info">
+                        <h3>{{ receta.name }}</h3>
+                        <div class="recetas_icon">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+   
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.5.16/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="JS/recipe.js"></script>
+</body>
+</html>
